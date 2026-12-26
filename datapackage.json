@@ -1,0 +1,1064 @@
+{
+  "name": "olive-oil-butter-milk-prices",
+  "title": "Olive Oil, Butter and Milk Prices in Europe",
+  "description": "Olive oil in Spain has lost two-thirds of its price since January 2024, and EU butter has halved since December 2024. Weekly prices for olive oil, butter and cheese and monthly prices for milk, before they reach the shops.",
+  "keywords": [
+    "olive oil price",
+    "olive oil price per tonne",
+    "extra virgin olive oil price",
+    "EU butter price",
+    "butter price per kg",
+    "milk price by country",
+    "farm gate milk price",
+    "cheese prices Europe",
+    "food prices Europe"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission, Directorate-General for Agriculture and Rural Development: olive oil market prices",
+      "path": "https://agriculture.ec.europa.eu/data-and-analysis/markets/price-data/price-monitoring-sector/olive-oil_en"
+    },
+    {
+      "title": "European Commission, Milk Market Observatory: EU historical milk and dairy prices",
+      "path": "https://agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/milk_en"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 28,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "olive-oil-national": {
+          "key": [
+            "week_start",
+            "country",
+            "grade"
+          ],
+          "dateField": "week_start"
+        },
+        "olive-oil-markets": {
+          "key": [
+            "week_start",
+            "country",
+            "market",
+            "grade"
+          ],
+          "dateField": "week_start"
+        },
+        "dairy-products-eu": {
+          "key": [
+            "week_ending",
+            "product"
+          ],
+          "dateField": "week_ending"
+        },
+        "raw-milk-by-country": {
+          "key": [
+            "month",
+            "country"
+          ],
+          "dateField": "month"
+        },
+        "raw-milk-eu": {
+          "key": [
+            "month"
+          ],
+          "dateField": "month"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "olive-oil-national",
+      "path": "data/olive-oil-national.csv",
+      "title": "Olive oil: national average prices, weekly",
+      "description": "Spain, Italy, Greece, Portugal and Croatia, by grade, since July 2017.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_start",
+          "country",
+          "grade"
+        ],
+        "fields": [
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday the week starts."
+          },
+          {
+            "name": "week_end",
+            "type": "date",
+            "description": "Sunday the week ends."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter code."
+          },
+          {
+            "name": "grade",
+            "type": "string",
+            "description": "Grade of oil. Extra virgin is the best; lampante must be refined before it can be eaten; pomace oil is extracted from what is left after pressing."
+          },
+          {
+            "name": "price_eur_per_100kg",
+            "type": "number",
+            "description": "Price in euros per 100 kg, the source's unit."
+          },
+          {
+            "name": "price_eur_per_kg",
+            "type": "number",
+            "description": "The same price in euros per kilogram."
+          }
+        ]
+      }
+    },
+    {
+      "name": "olive-oil-markets",
+      "path": "data/olive-oil-markets.csv",
+      "title": "Olive oil: prices in each market, weekly",
+      "description": "Prices in towns, provinces and regions such as Jaén, Bari and Heraklion, by grade, since June 2010.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_start",
+          "country",
+          "market",
+          "grade"
+        ],
+        "fields": [
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday the week starts."
+          },
+          {
+            "name": "week_end",
+            "type": "date",
+            "description": "Sunday the week ends."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter code."
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "Market, in English where the source uses Greek. Croatia, France, Greece, Malta and Slovenia also appear as single markets."
+          },
+          {
+            "name": "market_in_source",
+            "type": "string",
+            "description": "Market as the source writes it."
+          },
+          {
+            "name": "grade",
+            "type": "string",
+            "description": "Grade of oil. Extra virgin is the best; lampante must be refined before it can be eaten; pomace oil is extracted from what is left after pressing."
+          },
+          {
+            "name": "price_eur_per_100kg",
+            "type": "number",
+            "description": "Price in euros per 100 kg, the source's unit."
+          },
+          {
+            "name": "price_eur_per_kg",
+            "type": "number",
+            "description": "The same price in euros per kilogram."
+          }
+        ]
+      }
+    },
+    {
+      "name": "dairy-products-eu",
+      "path": "data/dairy-products-eu.csv",
+      "title": "Butter, cheese and milk powder: EU average prices, weekly",
+      "description": "EU averages since January 2001.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_ending",
+          "product"
+        ],
+        "fields": [
+          {
+            "name": "week_ending",
+            "type": "date",
+            "description": "Sunday the week ends."
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "description": "Butter, Cheddar, Edam, Emmental, Gouda, skimmed or whole milk powder, or whey powder."
+          },
+          {
+            "name": "price_eur_per_100kg",
+            "type": "number",
+            "description": "Price in euros per 100 kg, the source's unit."
+          },
+          {
+            "name": "price_eur_per_kg",
+            "type": "number",
+            "description": "The same price in euros per kilogram."
+          },
+          {
+            "name": "average_includes_uk",
+            "type": "boolean",
+            "description": "True up to the end of 2015, when the average still counts the United Kingdom."
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw-milk-by-country",
+      "path": "data/raw-milk-by-country.csv",
+      "title": "Milk: price paid to farmers by country, monthly",
+      "description": "Cow's milk, as delivered, since January 1977.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter code."
+          },
+          {
+            "name": "price_eur_per_100kg",
+            "type": "number",
+            "description": "Euros per 100 kg of milk. Blank where withheld."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Blank for a reported price. \"estimate\" is the country's estimate, \"last available price\" is an older price carried forward, \"confidential\" is withheld."
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw-milk-eu",
+      "path": "data/raw-milk-eu.csv",
+      "title": "Milk: EU average price paid to farmers, monthly",
+      "description": "The 27 countries of today's EU, since July 2013.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "price_eur_per_100kg",
+            "type": "number",
+            "description": "Euros per 100 kg of milk."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Blank for a reported price. \"estimate\" is the country's estimate, \"last available price\" is an older price carried forward, \"confidential\" is withheld."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "olive-oil",
+      "title": "Olive oil in Spain has lost two-thirds of its price since January 2024",
+      "description": "Extra virgin olive oil in bulk at the mill, not in shops. Spain's average went from €2 a kilo in July 2020 to €9 in January 2024 and €3.05 in the week to 13 December 2026, the lowest since April 2021. Italy's was still €9.40 at the end of September 2025. It is now €4.31.",
+      "resources": [
+        "olive-oil-national"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.grade=='Extra virgin olive oil' && (datum.country=='Spain' || datum.country=='Italy')"
+          },
+          {
+            "calculate": "toDate(datum.week_start)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.price_eur_per_100kg)/100",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.country=='Italy'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeWidth": 1.75,
+              "clip": true
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    11
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "t",
+                  "type": "temporal",
+                  "title": "Week starting",
+                  "format": "%-d %B %Y",
+                  "timeUnit": "utcyearmonthdate"
+                },
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Euros per kilogram",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country=='Spain'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5,
+              "clip": true
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    11
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "t",
+                  "type": "temporal",
+                  "title": "Week starting",
+                  "format": "%-d %B %Y",
+                  "timeUnit": "utcyearmonthdate"
+                },
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Euros per kilogram",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country=='Spain' && utcyear(datum.t)==2019 && utcmonth(datum.t)==6 && utcdate(datum.t)==1"
+              },
+              {
+                "calculate": "'Spain'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": 24
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    11
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country=='Italy' && utcyear(datum.t)==2019 && utcmonth(datum.t)==0 && utcdate(datum.t)==14"
+              },
+              {
+                "calculate": "'Italy'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    11
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#555",
+            "titleColor": "#555",
+            "gridColor": "#e5e5e5",
+            "domain": false,
+            "ticks": false
+          }
+        }
+      }
+    },
+    {
+      "name": "butter",
+      "title": "Butter in the EU costs half what it did in December 2024",
+      "description": "What dairies charge for butter, averaged across the EU. It peaked at €7.88 a kilo in the week to 8 December 2024 and was €3.82 in the week to 20 December 2026, the lowest since March 2021. The low point was €2.12, in February 2009. Averages before 2016 include the UK.",
+      "resources": [
+        "dairy-products-eu"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.product=='Butter'"
+          },
+          {
+            "calculate": "toDate(datum.week_ending)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.price_eur_per_100kg)/100",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [],
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.25,
+              "clip": true
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    9
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "t",
+                  "type": "temporal",
+                  "title": "Week ending",
+                  "format": "%-d %B %Y",
+                  "timeUnit": "utcyearmonthdate"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Euros per kilogram",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t)==2024 && utcmonth(datum.t)==11 && utcdate(datum.t)==8"
+              },
+              {
+                "calculate": "'€7.88'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    9
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t)==2009 && utcmonth(datum.t)==1 && utcdate(datum.t)==1"
+              },
+              {
+                "calculate": "'€2.12'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": 18
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    9
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t)==2017 && utcmonth(datum.t)==8 && utcdate(datum.t)==10"
+              },
+              {
+                "calculate": "'€6.53'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per kilogram",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    9
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#555",
+            "titleColor": "#555",
+            "gridColor": "#e5e5e5",
+            "domain": false,
+            "ticks": false
+          }
+        }
+      }
+    },
+    {
+      "name": "milk",
+      "title": "EU dairy farmers got a record €58 for 100 kg of milk in December 2022",
+      "description": "The average price paid to farmers for cow's milk in today's 27 EU countries. It fell to €26 in June 2016, reached €58 in December 2022, and was €46 in October 2026, down from €52 a year earlier. The latest month is usually an estimate. Monthly since July 2013.",
+      "resources": [
+        "raw-milk-eu"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.price_eur_per_100kg != null && datum.price_eur_per_100kg != ''"
+          },
+          {
+            "calculate": "toDate(datum.month)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.price_eur_per_100kg)/1",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [],
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.25,
+              "clip": true
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per 100 kilograms",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "t",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y",
+                  "timeUnit": "utcyearmonthdate"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Euros per 100 kilograms",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t)==2022 && utcmonth(datum.t)==11 && utcdate(datum.t)==1"
+              },
+              {
+                "calculate": "'€58'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per 100 kilograms",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t)==2016 && utcmonth(datum.t)==5 && utcdate(datum.t)==1"
+              },
+              {
+                "calculate": "'€26'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": 18
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Euros per 100 kilograms",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#555",
+            "titleColor": "#555",
+            "gridColor": "#e5e5e5",
+            "domain": false,
+            "ticks": false
+          }
+        }
+      }
+    }
+  ]
+}
