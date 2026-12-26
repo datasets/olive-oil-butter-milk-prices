@@ -1,7 +1,7 @@
 {
   "name": "olive-oil-butter-milk-prices",
   "title": "Olive Oil, Butter and Milk Prices in Europe",
-  "description": "Olive oil in Spain has lost two-thirds of its price since January 2024, and EU butter has halved since December 2024. Weekly prices for olive oil, butter and cheese and monthly prices for milk, before they reach the shops.",
+  "description": "By December 2026 olive oil in Spain had lost two-thirds of its price of January 2024, and EU butter had halved in two years. Weekly prices for olive oil, butter and cheese and monthly prices for milk, before they reach the shops.",
   "keywords": [
     "olive oil price",
     "olive oil price per tonne",
@@ -310,8 +310,8 @@
   "views": [
     {
       "name": "olive-oil",
-      "title": "Olive oil in Spain has lost two-thirds of its price since January 2024",
-      "description": "Extra virgin olive oil in bulk at the mill, not in shops. Spain's average went from €2 a kilo in July 2020 to €9 in January 2024 and €3.05 in the week to 13 December 2026, the lowest since April 2021. Italy's was still €9.40 at the end of September 2025. It is now €4.31.",
+      "title": "Olive oil in Spain lost two-thirds of its price between January 2024 and December 2026",
+      "description": "Extra virgin olive oil in bulk at the mill, not in shops. Spain's average went from €2 a kilo in July 2020 to €9 in January 2024 and €3.05 in the week to 13 December 2026, the lowest since April 2021. Italy's was still €9.40 at the end of September 2025. In the week to 13 December 2026 it was €4.31.",
       "resources": [
         "olive-oil-national"
       ],
@@ -591,7 +591,7 @@
     },
     {
       "name": "butter",
-      "title": "Butter in the EU costs half what it did in December 2024",
+      "title": "Butter in the EU halved in price between December 2024 and December 2026",
       "description": "What dairies charge for butter, averaged across the EU. It peaked at €7.88 a kilo in the week to 8 December 2024 and was €3.82 in the week to 20 December 2026, the lowest since March 2021. The low point was €2.12, in February 2009. Averages before 2016 include the UK.",
       "resources": [
         "dairy-products-eu"
