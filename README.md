@@ -11,7 +11,7 @@ A kilo of extra virgin olive oil cost €9.03 at the mill in Spain in January 20
 
 Prices are in euros per 100 kg, as published, and per kilogram where that is easier to read. For euros per tonne, multiply the 100 kg price by ten.
 
-- `data/olive-oil-national.csv`: weekly national averages by grade, for Spain and Greece since July 2017, Italy since October 2017, Portugal since January 2024 and Croatia since May 2026.
+- `data/olive-oil-national.csv`: weekly national averages by grade, for Spain and Greece since July 2017, Italy since October 2017, Portugal since January 2024 and Croatia since May 2026, plus two weeks in 2018.
 - `data/olive-oil-markets.csv`: the same by market, such as Jaén or Bari, since June 2010.
 - `data/dairy-products-eu.csv`: weekly EU averages for butter, four cheeses and three milk powders, since January 2001.
 - `data/raw-milk-by-country.csv`: monthly price paid to farmers for cow's milk, since January 1977 for the longest series.
